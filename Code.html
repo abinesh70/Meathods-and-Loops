@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Random Numbers & Date Helper for Tinu</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #2d3436;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #74b9ff;
+            padding-bottom: 10px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 2px solid #dfe6e9;
+            border-radius: 10px;
+            background-color: #fafafa;
+        }
+        h2 {
+            color: #0984e3;
+            margin-top: 0;
+        }
+        button {
+            padding: 12px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            background-color: #0984e3;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0767b3;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: white;
+            border-left: 4px solid #74b9ff;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        .number-display {
+            display: inline-block;
+            padding: 8px 12px;
+            margin: 5px;
+            background-color: #74b9ff;
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input, select {
+            padding: 8px;
+            margin: 5px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            width: 150px;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .highlight {
+            background-color: #fffacd;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎲 Random Numbers & Date Helper for Tinu</h1>
+
+        <!-- Random Set of Numbers Section -->
+        <div class="section">
+            <h2>🔢 Random Set of Numbers</h2>
+            <div class="input-group">
+                <label for="count">How many random numbers?</label>
+                <input type="number" id="count" value="10" min="1" max="50">
+            </div>
+            <div class="input-group">
+                <label for="minValue">Minimum value:</label>
+                <input type="number" id="minValue" value="1">
+            </div>
+            <div class="input-group">
+                <label for="maxValue">Maximum value:</label>
+                <input type="number" id="maxValue" value="100">
+            </div>
+            <div class="actions">
+                <button onclick="generateRandomSet()">Generate Random Set</button>
+                <button onclick="generateEvenNumbers()">Even Numbers Only</button>
+                <button onclick="generateOddNumbers()">Odd Numbers Only</button>
+                <button onclick="sortNumbers()">Sort Numbers</button>
+                <button onclick="clearRandomSet()">Clear</button>
+            </div>
+            <div id="randomSetResult" class="result"></div>
+        </div>
+
+        <!-- Single Random Number with Rounding -->
+        <div class="section">
+            <h2>🎯 Single Random Number with Rounding</h2>
+            <div class="input-group">
+                <label for="decimalPlaces">Decimal places (0-5):</label>
+                <input type="number" id="decimalPlaces" value="2" min="0" max="5">
+            </div>
+            <div class="actions">
+                <button onclick="generateRandomNumber()">Generate Random Number</button>
+                <button onclick="generateRoundedNumber()">Generate & Round</button>
+                <button onclick="generateFloorNumber()">Floor Value</button>
+                <button onclick="generateCeilNumber()">Ceil Value</button>
+            </div>
+            <div id="randomNumberResult" class="result"></div>
+        </div>
+
+        <!-- Current Date and Time -->
+        <div class="section">
+            <h2>📅 Current Date & Time</h2>
+            <div class="actions">
+                <button onclick="showCurrentDate()">Current Date</button>
+                <button onclick="showCurrentTime()">Current Time</button>
+                <button onclick="showDateTime()">Date & Time</button>
+                <button onclick="showCustomFormat()">Custom Format</button>
+                <button onclick="showTimeSince()">Time Since Epoch</button>
+            </div>
+            <div id="dateResult" class="result"></div>
+        </div>
+
+        <!-- Loops Demonstration -->
+        <div class="section">
+            <h2>🔄 Loops Demonstration</h2>
+            <div class="input-group">
+                <label for="loopCount">Loop iterations:</label>
+                <input type="number" id="loopCount" value="5" min="1" max="20">
+            </div>
+            <div class="actions">
+                <button onclick="demonstrateForLoop()">For Loop</button>
+                <button onclick="demonstrateWhileLoop()">While Loop</button>
+                <button onclick="demonstrateDoWhileLoop()">Do-While Loop</button>
+                <button onclick="demonstrateForEach()">ForEach (on Array)</button>
+            </div>
+            <div id="loopResult" class="result"></div>
+        </div>
+
+        <!-- Combined Operations -->
+        <div class="section">
+            <h2>🌟 Combined Operations</h2>
+            <div class="actions">
+                <button onclick="generateReport()">Generate Complete Report</button>
+                <button onclick="autoGenerate()">Auto Generate All</button>
+                <button onclick="clearAll()">Clear All Results</button>
+            </div>
+            <div id="combinedResult" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentRandomSet = [];
+
+        // Random Set Functions
+        function generateRandomSet() {
+            const count = parseInt(document.getElementById('count').value) || 10;
+            const min = parseInt(document.getElementById('minValue').value) || 1;
+            const max = parseInt(document.getElementById('maxValue').value) || 100;
+            
+            currentRandomSet = [];
+            let result = `Generated ${count} random numbers between ${min} and ${max}:\n\n`;
+            
+            // Using for loop to generate random numbers
+            for (let i = 0; i < count; i++) {
+                const randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
+                currentRandomSet.push(randomNum);
+                result += `<span class="number-display">${randomNum}</span>`;
+            }
+            
+            result += `\n\nArray: [${currentRandomSet.join(', ')}]`;
+            document.getElementById('randomSetResult').innerHTML = result;
+        }
+
+        function generateEvenNumbers() {
+            const count = parseInt(document.getElementById('count').value) || 10;
+            const min = parseInt(document.getElementById('minValue').value) || 1;
+            const max = parseInt(document.getElementById('maxValue').value) || 100;
+            
+            currentRandomSet = [];
+            let result = `Generated ${count} EVEN random numbers:\n\n`;
+            let generated = 0;
+            
+            // Using while loop to generate even numbers
+            while (generated < count) {
+                const randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
+                if (randomNum % 2 === 0) {
+                    currentRandomSet.push(randomNum);
+                    result += `<span class="number-display">${randomNum}</span>`;
+                    generated++;
+                }
+            }
+            
+            result += `\n\nEven Numbers Array: [${currentRandomSet.join(', ')}]`;
+            document.getElementById('randomSetResult').innerHTML = result;
+        }
+
+        function generateOddNumbers() {
+            const count = parseInt(document.getElementById('count').value) || 10;
+            const min = parseInt(document.getElementById('minValue').value) || 1;
+            const max = parseInt(document.getElementById('maxValue').value) || 100;
+            
+            currentRandomSet = [];
+            let result = `Generated ${count} ODD random numbers:\n\n`;
+            let generated = 0;
+            
+            // Using do-while loop to generate odd numbers
+            do {
+                const randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
+                if (randomNum % 2 !== 0) {
+                    currentRandomSet.push(randomNum);
+                    result += `<span class="number-display">${randomNum}</span>`;
+                    generated++;
+                }
+            } while (generated < count);
+            
+            result += `\n\nOdd Numbers Array: [${currentRandomSet.join(', ')}]`;
+            document.getElementById('randomSetResult').innerHTML = result;
+        }
+
+        function sortNumbers() {
+            if (currentRandomSet.length === 0) {
+                document.getElementById('randomSetResult').innerHTML = "No numbers to sort! Generate some numbers first.";
+                return;
+            }
+            
+            const sortedArray = [...currentRandomSet].sort((a, b) => a - b);
+            let result = "Original Array:\n";
+            result += `[${currentRandomSet.join(', ')}]\n\n`;
+            result += "Sorted Array (Ascending):\n";
+            result += `[${sortedArray.join(', ')}]`;
+            
+            document.getElementById('randomSetResult').innerHTML = result;
+        }
+
+        function clearRandomSet() {
+            currentRandomSet = [];
+            document.getElementById('randomSetResult').innerHTML = "Random set cleared!";
+        }
+
+        // Single Random Number Functions
+        function generateRandomNumber() {
+            const decimalPlaces = parseInt(document.getElementById('decimalPlaces').value) || 2;
+            const randomNum = Math.random() * 1000; // Random number between 0-1000
+            
+            document.getElementById('randomNumberResult').innerHTML = 
+                `Random Number: <span class="highlight">${randomNum.toFixed(decimalPlaces)}</span>\n` +
+                `Original: ${randomNum}\n` +
+                `Formatted to ${decimalPlaces} decimal places`;
+        }
+
+        function generateRoundedNumber() {
+            const decimalPlaces = parseInt(document.getElementById('decimalPlaces').value) || 2;
+            const randomNum = Math.random() * 1000;
+            const roundedNum = Math.round(randomNum * Math.pow(10, decimalPlaces)) / Math.pow(10, decimalPlaces);
+            
+            document.getElementById('randomNumberResult').innerHTML = 
+                `Original: ${randomNum}\n` +
+                `Rounded to ${decimalPlaces} decimal places: <span class="highlight">${roundedNum}</span>\n` +
+                `Using Math.round() method`;
+        }
+
+        function generateFloorNumber() {
+            const randomNum = Math.random() * 1000;
+            const floorNum = Math.floor(randomNum);
+            
+            document.getElementById('randomNumberResult').innerHTML = 
+                `Original: ${randomNum}\n` +
+                `Floor Value: <span class="highlight">${floorNum}</span>\n` +
+                `Using Math.floor() method (rounds down)`;
+        }
+
+        function generateCeilNumber() {
+            const randomNum = Math.random() * 1000;
+            const ceilNum = Math.ceil(randomNum);
+            
+            document.getElementById('randomNumberResult').innerHTML = 
+                `Original: ${randomNum}\n` +
+                `Ceil Value: <span class="highlight">${ceilNum}</span>\n` +
+                `Using Math.ceil() method (rounds up)`;
+        }
+
+        // Date and Time Functions
+        function showCurrentDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            
+            document.getElementById('dateResult').innerHTML = 
+                `Current Date: <span class="highlight">${now.toLocaleDateString('en-US', options)}</span>\n` +
+                `ISO Format: ${now.toISOString().split('T')[0]}\n` +
+                `Local Format: ${now.toLocaleDateString()}`;
+        }
+
+        function showCurrentTime() {
+            const now = new Date();
+            
+            document.getElementById('dateResult').innerHTML = 
+                `Current Time: <span class="highlight">${now.toLocaleTimeString()}</span>\n` +
+                `24-hour Format: ${now.toLocaleTimeString('en-US', { hour12: false })}\n` +
+                `Hours: ${now.getHours()}, Minutes: ${now.getMinutes()}, Seconds: ${now.getSeconds()}`;
+        }
+
+        function showDateTime() {
+            const now = new Date();
+            
+            document.getElementById('dateResult').innerHTML = 
+                `Full Date & Time: <span class="highlight">${now.toString()}</span>\n` +
+                `ISO String: ${now.toISOString()}\n` +
+                `UTC String: ${now.toUTCString()}\n` +
+                `Locale String: ${now.toLocaleString()}`;
+        }
+
+        function showCustomFormat() {
+            const now = new Date();
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            
+            const customFormat = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()} at ${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`;
+            
+            document.getElementById('dateResult').innerHTML = 
+                `Custom Format: <span class="highlight">${customFormat}</span>\n` +
+                `Using Date object methods:\n` +
+                `- getDay(), getMonth(), getDate(), getFullYear()\n` +
+                `- getHours(), getMinutes(), getSeconds()`;
+        }
+
+        function showTimeSince() {
+            const now = new Date();
+            const epoch = now.getTime();
+            
+            document.getElementById('dateResult').innerHTML = 
+                `Milliseconds since epoch: <span class="highlight">${epoch}</span>\n` +
+                `Seconds since epoch: ${Math.floor(epoch / 1000)}\n` +
+                `Using getTime() method`;
+        }
+
+        // Loops Demonstration
+        function demonstrateForLoop() {
+            const iterations = parseInt(document.getElementById('loopCount').value) || 5;
+            let result = `For Loop - ${iterations} iterations:\n\n`;
+            
+            for (let i = 1; i <= iterations; i++) {
+                result += `Iteration ${i}: Generated number = ${Math.floor(Math.random() * 100)}\n`;
+            }
+            
+            result += `\nLoop completed!`;
+            document.getElementById('loopResult').innerHTML = result;
+        }
+
+        function demonstrateWhileLoop() {
+            const iterations = parseInt(document.getElementById('loopCount').value) || 5;
+            let result = `While Loop - ${iterations} iterations:\n\n`;
+            let i = 1;
+            
+            while (i <= iterations) {
+                result += `Iteration ${i}: Square of ${i} = ${i * i}\n`;
+                i++;
+            }
+            
+            result += `\nLoop completed!`;
+            document.getElementById('loopResult').innerHTML = result;
+        }
+
+        function demonstrateDoWhileLoop() {
+            const iterations = parseInt(document.getElementById('loopCount').value) || 5;
+            let result = `Do-While Loop - ${iterations} iterations:\n\n`;
+            let i = 1;
+            
+            do {
+                result += `Iteration ${i}: Cube of ${i} = ${i * i * i}\n`;
+                i++;
+            } while (i <= iterations);
+            
+            result += `\nLoop completed! (Note: Do-While always runs at least once)`;
+            document.getElementById('loopResult').innerHTML = result;
+        }
+
+        function demonstrateForEach() {
+            // Create an array of random numbers
+            const randomArray = Array.from({length: 6}, () => Math.floor(Math.random() * 100));
+            let result = `ForEach Loop on Array:\n`;
+            result += `Array: [${randomArray.join(', ')}]\n\n`;
+            result += `Processing each element:\n`;
+            
+            randomArray.forEach((value, index) => {
+                result += `Index ${index}: Value ${value} -> ${value % 2 === 0 ? 'Even' : 'Odd'}\n`;
+            });
+            
+            document.getElementById('loopResult').innerHTML = result;
+        }
+
+        // Combined Operations
+        function generateReport() {
+            let report = "📊 COMPLETE REPORT 📊\n\n";
+            
+            // Random Set
+            if (currentRandomSet.length > 0) {
+                report += "RANDOM NUMBERS:\n";
+                report += `Generated ${currentRandomSet.length} numbers: [${currentRandomSet.join(', ')}]\n`;
+                report += `Sum: ${currentRandomSet.reduce((a, b) => a + b, 0)}\n`;
+                report += `Average: ${(currentRandomSet.reduce((a, b) => a + b, 0) / currentRandomSet.length).toFixed(2)}\n\n`;
+            }
+            
+            // Current Date
+            const now = new Date();
+            report += "CURRENT DATE & TIME:\n";
+            report += `${now.toString()}\n\n`;
+            
+            // Random Number
+            const randomNum = Math.random() * 1000;
+            report += "RANDOM NUMBER:\n";
+            report += `Original: ${randomNum}\n`;
+            report += `Rounded (2 decimal): ${Math.round(randomNum * 100) / 100}\n`;
+            report += `Floor: ${Math.floor(randomNum)}\n`;
+            report += `Ceil: ${Math.ceil(randomNum)}\n\n`;
+            
+            report += "Report generated successfully! ✅";
+            
+            document.getElementById('combinedResult').innerHTML = report;
+        }
+
+        function autoGenerate() {
+            generateRandomSet();
+            generateRandomNumber();
+            showDateTime();
+            demonstrateForLoop();
+            generateReport();
+        }
+
+        function clearAll() {
+            document.getElementById('randomSetResult').innerHTML = "";
+            document.getElementById('randomNumberResult').innerHTML = "";
+            document.getElementById('dateResult').innerHTML = "";
+            document.getElementById('loopResult').innerHTML = "";
+            document.getElementById('combinedResult').innerHTML = "";
+            currentRandomSet = [];
+        }
+
+        // Initialize with some content
+        window.onload = function() {
+            autoGenerate();
+        }
+    </script>
+</body>
+</html>
